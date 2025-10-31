@@ -1,11 +1,35 @@
-import './App.css'
+import {useEffect, useState} from "react";
+import axios from "axios";
+
+import GroupingSelector from "./components/GroupingSelector.tsx";
+import DataTable from "./components/DataTable.tsx";
+import type {Activity} from "./interface/Activity.ts";
+import "./App.css";
 
 function App() {
+    const [data, setData] = useState<Activity[]>([]);
+    const [groups, setGroups] = useState<string[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [errorMessage, setErrorMessage] = useState<string | null>("");
+
+    useEffect(() => {
+        axios.get('/api/activities')
+            .then(res => setData(res.data))
+            .catch(err => setErrorMessage(err.message))
+            .finally(()=> setLoading(false));
+    }, []);
 
   return (
-    <>
-      This the Agg App
-    </>
+      <div className="p-4 bg-yellow-100 h-screen place-content-center">
+          {loading && <p>Loading</p>}
+          {errorMessage && <p className="text-red-600">{errorMessage}</p>}
+          {!loading && !errorMessage && (
+              <div className="gap-4 content-evenly">
+                  <GroupingSelector onChange={setGroups}/>
+                  <DataTable data={data} groups={groups}/>
+              </div>)
+          }
+      </div>
   )
 }
 

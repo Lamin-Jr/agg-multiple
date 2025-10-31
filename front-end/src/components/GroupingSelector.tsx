@@ -1,0 +1,31 @@
+import { useState } from 'react';
+
+const fields = ['project', 'employee', 'date'];
+
+interface GroupingSelectorProps { onChange: (groups: string[]) => void; }
+
+const GroupingSelector = ({ onChange }: GroupingSelectorProps)  => {
+    const [selected, setSelected] = useState<string[]>([]);
+
+    const addField = (field: string) => {
+        if (!selected.includes(field)) {
+            const newGroups = [...selected, field];
+            setSelected(newGroups);
+            onChange(newGroups);
+        }
+    };
+
+    return (
+        <div className="w-full inline-flex justify-items-center pb-10">
+            <div className="flex w-full justify-end">
+                <label>Select groups (order matters):</label>
+            </div>
+            <div className="w-full ">
+                {fields.map(field => <button key={field} onClick={() => addField(field)} className="mx-5 pl-2 pr-2 bg-blue-100 border-2 border-blue-50 rounded-none">{field}</button>)}
+                <button onClick={() => { setSelected([]); onChange([]); }} className="bg-red-200 pr-2 pl-2">Clear</button>
+            </div>
+        </div>
+    );
+};
+
+export default GroupingSelector;
