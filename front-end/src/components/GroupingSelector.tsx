@@ -18,11 +18,11 @@ const GroupingSelector = ({ onChange }: GroupingSelectorProps)  => {
     return (
         <div className="w-full inline-flex justify-items-center pb-10">
             <div className="flex w-full justify-end">
-                <label>Select groups (order matters):</label>
+                <label className="text-xl">Select groups (order matters):</label>
             </div>
             <div className="w-full ">
-                {fields.map(field => <button key={field} onClick={() => addField(field)} className="mx-5 pl-2 pr-2 bg-blue-100 border-2 border-blue-50 rounded-none">{field}</button>)}
-                <button onClick={() => { setSelected([]); onChange([]); }} className="bg-red-200 pr-2 pl-2">Clear</button>
+                {fields.map(field => <button key={field} onClick={() => addField(field)} className="mx-5 pl-2 pr-2 bg-blue-100 border-2 border-blue-50 rounded-sm rounded-none">{field}</button>)}
+                <button onClick={() => { setSelected([]); onChange([]); }} className="bg-red-200 border-2 border-red-100 rounded-sm pr-2 pl-2">Clear</button>
             </div>
         </div>
     );

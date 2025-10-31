@@ -20,7 +20,10 @@ function App() {
     }, []);
 
   return (
-      <div className="p-4 bg-yellow-100 h-screen place-content-center">
+      <div className="p-4 h-screen">
+          <div className="mt-5 mb-8 flex justify-around">
+              <h2 className="text-5xl">ProjectTimeAggregator</h2>
+          </div>
           {loading && <p>Loading</p>}
           {errorMessage && <p className="text-red-600">{errorMessage}</p>}
           {!loading && !errorMessage && (
