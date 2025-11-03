@@ -4,12 +4,13 @@ import _ from 'lodash';
 import type {Activity} from "../interface/Index.ts";
 import type {GroupField, Nested} from "../interface/Aggregate.ts";
 
+type Nested = number | {[key:string]:number | Nested};
+
 const keyMap: { [key: string]: string } = {
     project: 'project.name',
     employee: 'employee.name',
     date: 'date',
 };
-
 
 const buildNested = (items: Activity[], fields: string[]): Nested => {
     if (!fields.length) {
@@ -19,7 +20,7 @@ const buildNested = (items: Activity[], fields: string[]): Nested => {
     const [field, ...rest] = fields;
     const grouped = _.groupBy(items, keyMap[field]);
 
-    const result: { [key: string]: Nested } = {};
+    const result: { [key: string] : Nested } = {};
     for (const [gkey, subs] of Object.entries(grouped)) {
         const key = field === 'date' ? formatInTimeZone(parseISO(gkey), 'Europe/Rome', 'dd MMM yyyy') : gkey;
         result[key] = buildNested(subs, rest);
