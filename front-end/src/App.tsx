@@ -3,12 +3,13 @@ import axios from "axios";
 
 import GroupingSelector from "./components/GroupingSelector.tsx";
 import DataTable from "./components/DataTable.tsx";
-import type {Activity} from "./interface/Activity.ts";
+import type {Activity} from "./interface/Index.ts";
 import "./App.css";
+import type {GroupField} from "./interface/Aggregate.ts";
 
 function App() {
     const [data, setData] = useState<Activity[]>([]);
-    const [groups, setGroups] = useState<string[]>([]);
+    const [groups, setGroups] = useState<GroupField[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [errorMessage, setErrorMessage] = useState<string | null>("");
 
@@ -20,7 +21,10 @@ function App() {
     }, []);
 
   return (
-      <div className="p-4 bg-yellow-100 h-screen place-content-center">
+      <div className="p-4 h-screen">
+          <div className="mt-5 mb-8 flex justify-around">
+              <h2 className="text-5xl">Hour Aggregator App</h2>
+          </div>
           {loading && <p>Loading</p>}
           {errorMessage && <p className="text-red-600">{errorMessage}</p>}
           {!loading && !errorMessage && (

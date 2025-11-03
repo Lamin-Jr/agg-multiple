@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# HourAggregatorApp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Applicazione web per aggregare le ore di lavoro per progetto, dipendente e data.
 
-Currently, two official plugins are available:
+## Frontend (React + Vite)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Setup
+1. `cd frontend`
+2. `npm install`
 
-## React Compiler
+### Run
+`npm run dev` (runs on http://localhost:5173, proxies API to backend).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Dependencies
+- React, Vite, Tailwind CSS
+- @tanstack/react-table (tables)
+- axios (API)
+- lodash, date-fns, date-fns-tz (utils)
 
-## Expanding the ESLint configuration
+### Key Files
+- `src/App.tsx`: Main component, fetches data.
+- `src/components/DataTable.tsx`: Renders aggregated table.
+- `src/utils/aggregate.ts`: Aggregation logic (groups, sums, sorts).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Backend (Node.js + Express)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Setup
+1. `cd backend`
+2. `npm install`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Run
+`node index.js` (runs on http://localhost:3001).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Dependencies
+- Express (API server)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Key Files
+- `index.js`: Server, exposes GET /activities.
+- `data.js`: In-memory data simulation.

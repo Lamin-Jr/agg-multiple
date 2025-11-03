@@ -1,7 +1,8 @@
-import { parseISO } from 'date-fns';
-import { formatInTimeZone } from 'date-fns-tz';
+import {parseISO} from 'date-fns';
+import {formatInTimeZone} from 'date-fns-tz';
 import _ from 'lodash';
-import type {Activity} from "../interface/Activity.ts";
+import type {Activity} from "../interface/Index.ts";
+import type {GroupField, Nested} from "../interface/Aggregate.ts";
 
 const keyMap: { [key: string]: string } = {
     project: 'project.name',
@@ -9,7 +10,8 @@ const keyMap: { [key: string]: string } = {
     date: 'date',
 };
 
-const buildNested = (items: Activity[], fields: string[]): any => {
+
+const buildNested = (items: Activity[], fields: string[]): Nested => {
     if (!fields.length) {
         return _.sumBy(items, 'hours');
     }
@@ -17,35 +19,40 @@ const buildNested = (items: Activity[], fields: string[]): any => {
     const [field, ...rest] = fields;
     const grouped = _.groupBy(items, keyMap[field]);
 
-    const result: { [key: string]: any } = {};
+    const result: { [key: string]: Nested } = {};
     for (const [gkey, subs] of Object.entries(grouped)) {
         const key = field === 'date' ? formatInTimeZone(parseISO(gkey), 'Europe/Rome', 'dd MMM yyyy') : gkey;
         result[key] = buildNested(subs, rest);
     }
+
     return result;
 };
 
-const getTotal = (node: any): number => {
+const getTotal = (node: Nested): number => {
     if (typeof node === 'number') return node;
     return _.sum(Object.values(node).map(getTotal));
 };
 
-const flattenNested = (obj: any, groups: string[], level = 0, currentRow: { [key: string]: any } = {}): any[] => {
+const flattenNested = (obj: Nested, groups: GroupField[], level = 0, currentRow: Partial<Record<GroupField, string>> = {}): (Partial<Record<GroupField, string>> & {
+    hours: number
+})[] => {
     if (level === groups.length) {
-        return [{ ...currentRow, hours: obj }];
+        return [{...currentRow, hours: obj as number}];
     }
 
-    let result: any[] = [];
-    const sortedKeys = _.sortBy(Object.keys(obj), (k) => getTotal(obj[k])).reverse();
+    let result: (Partial<Record<GroupField, string>> & { hours: number })[] = [];
+    const sortedKeys = _.sortBy(Object.keys(obj as { [key: string]: Nested }), (k) => getTotal((obj as {
+        [key: string]: Nested
+    })[k])).reverse();
     for (const key of sortedKeys) {
-        const sub = obj[key];
-        const newRow = { ...currentRow, [groups[level]]: key };
+        const sub = (obj as { [key: string]: Nested })[key];
+        const newRow = {...currentRow, [groups[level]]: key};
         result = result.concat(flattenNested(sub, groups, level + 1, newRow));
     }
     return result;
 };
 
-export function aggregate(data: Activity[], groups: string[]): any[] {
+export function aggregate(data: Activity[], groups: GroupField[]): Record<string, string | number>[] {
     if (!groups.length) {
         return data.map((item) => ({
             project: item.project.name,
