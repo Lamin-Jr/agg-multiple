@@ -4,7 +4,6 @@ import _ from 'lodash';
 import type {Activity} from "../interface/Index.ts";
 import type {GroupField, Nested} from "../interface/Aggregate.ts";
 
-type Nested = number | {[key:string]:number | Nested};
 
 const keyMap: { [key: string]: string } = {
     project: 'project.name',
