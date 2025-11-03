@@ -1,4 +1,4 @@
-# HourAggregatorApp
+# Hour Aggregator App
 
 Applicazione web per aggregare le ore di lavoro per progetto, dipendente e data.
 
