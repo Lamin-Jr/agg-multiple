@@ -1,15 +1,16 @@
 import { useState } from 'react';
+import type {GroupField} from "../interface/Aggregate.ts";
 
 const fields = ['project', 'employee', 'date'];
 
-interface GroupingSelectorProps { onChange: (groups: string[]) => void; }
+interface GroupingSelectorProps { onChange: (groups: GroupField[]) => void; }
 
 const GroupingSelector = ({ onChange }: GroupingSelectorProps)  => {
     const [selected, setSelected] = useState<string[]>([]);
 
     const addField = (field: string) => {
         if (!selected.includes(field)) {
-            const newGroups = [...selected, field];
+            const newGroups: GroupField[] = [...selected, field] as GroupField[];
             setSelected(newGroups);
             onChange(newGroups);
         }

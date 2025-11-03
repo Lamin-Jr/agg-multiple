@@ -7,10 +7,11 @@ import {
 } from '@tanstack/react-table';
 import type{ColumnDef}  from '@tanstack/react-table';
 import { aggregate } from '../utils/aggregate';
-import type {Activity} from "../interface/Activity.ts";
+import type {Activity} from "../interface/Index";
+import type {GroupField} from "../interface/Aggregate.ts";
 
 
-interface DataTableProps { data: Activity[]; groups: string[]; }
+interface DataTableProps { data: Activity[]; groups: GroupField[]; }
 
  const DataTable = ({ data, groups }: DataTableProps) => {
 
